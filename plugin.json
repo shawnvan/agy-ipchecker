@@ -1,0 +1,15 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ip-checker",
+  "displayName": "IP Checker",
+  "version": "1.1.0",
+  "description": "Display your current public IP geolocation in the Antigravity Desktop side panel (MCP App) and below the Antigravity CLI prompt box using the free ip.sb GeoIP API.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the IP location panel in the side panel",
+    "Check my current public IP address and geolocation via ip.sb",
+    "Install the IP location status line for Antigravity CLI"
+  ],
+  "license": "MIT",
+  "keywords": ["ip", "geoip", "ip-sb", "mcp-app", "statusline", "cli", "network"]
+}

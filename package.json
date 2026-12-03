@@ -1,0 +1,21 @@
+{
+  "name": "agy-ipchecker",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Antigravity plugin for current IP geolocation via ip.sb (Desktop 2.0 MCP App side panel + CLI statusLine)",
+  "scripts": {
+    "build": "node scripts/build-app.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "install:cli": "node scripts/install.mjs",
+    "install:plugin": "node scripts/install.mjs --plugin",
+    "uninstall:cli": "node scripts/install.mjs --uninstall"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
