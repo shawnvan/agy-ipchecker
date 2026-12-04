@@ -77,9 +77,14 @@ test('MCP App server exposes UI resource, aux_pane/global entrypoints, and GeoIP
   assert.equal(callRes.structuredContent.hideIp, false);
   assert.ok(callRes.content[0].text.includes('168.138.199.2'));
 
-  // Toggle preference via app-only tool
-  const prefRes = await client.callTool({ name: 'set_preferences', arguments: { hideIp: true } });
+  // Toggle preferences via app-only tool
+  const prefRes = await client.callTool({
+    name: 'set_preferences',
+    arguments: { hideIp: true, showTitlebarBadge: false, showComposerBadge: true },
+  });
   assert.equal(prefRes.structuredContent.hideIp, true);
+  assert.equal(prefRes.structuredContent.showTitlebarBadge, false);
+  assert.equal(prefRes.structuredContent.showComposerBadge, true);
   assert.ok(prefRes.content[0].text.includes('[IP hidden]'));
 
   await client.close();

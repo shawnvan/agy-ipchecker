@@ -11,6 +11,8 @@ const state = {
   fetchedAt: 0,
   cached: false,
   hideIp: false,
+  showTitlebarBadge: true,
+  showComposerBadge: true,
   loading: true,
   error: null,
 };
@@ -144,6 +146,17 @@ function render() {
         </div>
       </div>
 
+      <div class="switches-row">
+        <label class="switch-item">
+          <input id="pref-titlebar" type="checkbox" ${state.showTitlebarBadge ? 'checked' : ''} />
+          <span>顶部标题栏常驻显示</span>
+        </label>
+        <label class="switch-item">
+          <input id="pref-composer" type="checkbox" ${state.showComposerBadge ? 'checked' : ''} />
+          <span>输入框底栏显示</span>
+        </label>
+      </div>
+
       <div class="footer">
         <span class="meta">ip.sb · 更新于 ${escapeHtml(formatTime(state.fetchedAt))}</span>
         <div class="footer-actions">
@@ -195,6 +208,40 @@ function bindActions() {
         applyToolResult(res);
       } catch {
         // Keep optimistic UI state if preference write fails.
+      }
+    });
+  }
+
+  const titlebarCheck = document.getElementById('pref-titlebar');
+  if (titlebarCheck) {
+    titlebarCheck.addEventListener('change', async () => {
+      const nextVal = Boolean(titlebarCheck.checked);
+      state.showTitlebarBadge = nextVal;
+      try {
+        const res = await app.callServerTool({
+          name: 'set_preferences',
+          arguments: { showTitlebarBadge: nextVal },
+        });
+        applyToolResult(res);
+      } catch {
+        // Keep optimistic UI state.
+      }
+    });
+  }
+
+  const composerCheck = document.getElementById('pref-composer');
+  if (composerCheck) {
+    composerCheck.addEventListener('change', async () => {
+      const nextVal = Boolean(composerCheck.checked);
+      state.showComposerBadge = nextVal;
+      try {
+        const res = await app.callServerTool({
+          name: 'set_preferences',
+          arguments: { showComposerBadge: nextVal },
+        });
+        applyToolResult(res);
+      } catch {
+        // Keep optimistic UI state.
       }
     });
   }
@@ -254,6 +301,8 @@ function applyToolResult(result) {
     if (typeof sc.fetchedAt === 'number') state.fetchedAt = sc.fetchedAt;
     if (typeof sc.cached === 'boolean') state.cached = sc.cached;
     if (typeof sc.hideIp === 'boolean') state.hideIp = sc.hideIp;
+    if (typeof sc.showTitlebarBadge === 'boolean') state.showTitlebarBadge = sc.showTitlebarBadge;
+    if (typeof sc.showComposerBadge === 'boolean') state.showComposerBadge = sc.showComposerBadge;
     if (sc.error) state.error = sc.error;
     else state.error = null;
   }

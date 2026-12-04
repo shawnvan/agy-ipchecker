@@ -68,6 +68,7 @@ test('runInstaller supports dry-run, install with backup, plugin bundle, and uni
   assert.equal(fs.existsSync(path.join(pluginDir, 'mcp_config.json')), true);
   assert.equal(fs.existsSync(path.join(pluginDir, 'dist', 'panel.html')), true);
   assert.equal(fs.existsSync(path.join(pluginDir, 'dist', 'mcp-server.mjs')), true);
+  assert.equal(fs.existsSync(path.join(pluginDir, 'dist', 'native-ui.js')), true);
   assert.equal(fs.existsSync(path.join(pluginDir, 'skills', 'ip-statusline', 'SKILL.md')), true);
   assert.equal(fs.existsSync(path.join(pluginDir, 'assets', 'logo.svg')), true);
   assert.equal(fs.existsSync(path.join(pluginDir, 'tests')), false);

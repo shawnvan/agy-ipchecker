@@ -127,6 +127,33 @@
       word-break: break-word;
     }
 
+    .switches-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--color-background-primary, #ffffff);
+      border: 1px solid var(--color-border-secondary, var(--color-border-primary, #d8dee4));
+      font-size: 12px;
+    }
+
+    .switch-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--color-text-primary, #1f2328);
+    }
+
+    .switch-item input {
+      margin: 0;
+      accent-color: var(--color-ring-primary, #0969da);
+      cursor: pointer;
+    }
+
     .footer {
       display: flex;
       align-items: center;

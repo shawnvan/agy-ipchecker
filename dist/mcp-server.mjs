@@ -3263,8 +3263,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path3) {
-      let input2 = path3;
+    function removeDotSegments(path5) {
+      let input2 = path5;
       const output2 = [];
       let nextSlash = -1;
       let len = 0;
@@ -3338,11 +3338,11 @@ var require_utils = __commonJS({
       }
       return output2.join("");
     }
-    function removeDotSegmentsRelative(path3) {
-      if (path3 === "" || path3[0] === "/") {
-        return removeDotSegments(path3);
+    function removeDotSegmentsRelative(path5) {
+      if (path5 === "" || path5[0] === "/") {
+        return removeDotSegments(path5);
       }
-      const segments = path3.split("/");
+      const segments = path5.split("/");
       const last = segments.length - 1;
       const output2 = [];
       let trailingDirectory = false;
@@ -3705,8 +3705,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path3 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path3 && path3 !== "/" ? path3 : void 0;
+        const path5 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path5 && path5 !== "/" ? path5 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -7243,12 +7243,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list, fs3, exportName) {
+    function addFormats(ajv, list, fs5, exportName) {
       var _a3;
       var _b;
       (_a3 = (_b = ajv.opts.code).formats) !== null && _a3 !== void 0 ? _a3 : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs3[f]);
+        ajv.addFormat(f, fs5[f]);
     }
     module.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -7257,9 +7257,8 @@ var require_dist = __commonJS({
 });
 
 // scripts/mcp-server.mjs
-import fs2 from "node:fs";
-import os from "node:os";
-import path2 from "node:path";
+import fs4 from "node:fs";
+import path4 from "node:path";
 import { fileURLToPath } from "node:url";
 
 // node_modules/zod/v3/helpers/util.js
@@ -7636,8 +7635,8 @@ function getErrorMap() {
 
 // node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path3, errorMaps, issueData } = params;
-  const fullPath = [...path3, ...issueData.path || []];
+  const { data, path: path5, errorMaps, issueData } = params;
+  const fullPath = [...path5, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -7752,11 +7751,11 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path3, key) {
+  constructor(parent, value, path5, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path3;
+    this._path = path5;
     this._key = key;
   }
   get path() {
@@ -11711,10 +11710,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema) {
   return mergeDefs(schema._zod.def);
 }
-function getElementAtPath(obj, path3) {
-  if (!path3)
+function getElementAtPath(obj, path5) {
+  if (!path5)
     return obj;
-  return path3.reduce((acc, key) => acc?.[key], obj);
+  return path5.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -12054,11 +12053,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path3, issues) {
+function prefixIssues(path5, issues) {
   return issues.map((iss) => {
     var _a3;
     (_a3 = iss).path ?? (_a3.path = []);
-    iss.path.unshift(path3);
+    iss.path.unshift(path5);
     return iss;
   });
 }
@@ -12520,16 +12519,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error63, path3 = []) => {
+  const processError = (error63, path5 = []) => {
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path5, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path5, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path5, ...issue2.path]);
       } else {
-        const fullpath = [...path3, ...issue2.path];
+        const fullpath = [...path5, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -12568,17 +12567,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
   const result = { errors: [] };
-  const processError = (error63, path3 = []) => {
+  const processError = (error63, path5 = []) => {
     var _a3;
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path3, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path5, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path5, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path3, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path5, ...issue2.path]);
       } else {
-        const fullpath = [...path3, ...issue2.path];
+        const fullpath = [...path5, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -12617,8 +12616,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path3 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path3) {
+  const path5 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path5) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -28169,11 +28168,11 @@ function normalizeObjectSchema(schema) {
   }
   return void 0;
 }
-function getDotPath(path3) {
-  if (path3.length === 0) {
+function getDotPath(path5) {
+  if (path5.length === 0) {
     return "object root";
   }
-  return path3.reduce((acc, seg, index) => {
+  return path5.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -30400,13 +30399,13 @@ function resolveRef(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path3 = ref.slice(1).split("/").filter(Boolean);
-  if (path3.length === 0) {
+  const path5 = ref.slice(1).split("/").filter(Boolean);
+  if (path5.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path3[0] === defsKey) {
-    const key = path3[1] === void 0 ? void 0 : decodeJSONPointerSegment(path3[1]);
+  if (path5[0] === defsKey) {
+    const key = path5[1] === void 0 ? void 0 : decodeJSONPointerSegment(path5[1]);
     if (!key || !ctx.defs[key]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -36674,9 +36673,16 @@ function G(B, Q, F, V, q) {
   return B.registerResource(Q, F, { mimeType: L, ...V }, q);
 }
 
+// src/lib/prefs.mjs
+import fs2 from "node:fs";
+import os from "node:os";
+import path2 from "node:path";
+
 // src/lib/geoip.mjs
 import fs from "node:fs";
 import path from "node:path";
+var DEFAULT_API_URL = "https://api.ip.sb/geoip";
+var DEFAULT_TTL_SECONDS = 60;
 function countryCodeToFlag(countryCode) {
   if (typeof countryCode !== "string") return "\u{1F310}";
   const code = countryCode.trim().toUpperCase();
@@ -36748,53 +36754,52 @@ async function fetchGeoIp(apiUrl, timeoutMs, fetchImpl = globalThis.fetch) {
   }
 }
 
-// scripts/mcp-server.mjs
-var __filename = fileURLToPath(import.meta.url);
-var __dirname = path2.dirname(__filename);
-var PLUGIN_ROOT = path2.resolve(__dirname, "..");
-var APP_RESOURCE_URI = "ui://ip-checker/panel.html";
-var DEFAULT_API_URL = "https://api.ip.sb/geoip";
-var DEFAULT_TTL_SECONDS = 60;
-var DEFAULT_TIMEOUT_MS = 3500;
-function getDefaultPrefsFile() {
-  const base = process.env.PLUGIN_DATA || path2.join(os.homedir(), ".cache", "agy-ipchecker");
-  return path2.join(base, "prefs.json");
+// src/lib/prefs.mjs
+var DEFAULT_PREFS = {
+  hideIp: false,
+  showTitlebarBadge: true,
+  showComposerBadge: true
+};
+function getDefaultDataDir() {
+  return process.env.PLUGIN_DATA || path2.join(os.homedir(), ".cache", "agy-ipchecker");
 }
-function getDefaultCacheFile() {
-  const base = process.env.PLUGIN_DATA || path2.join(os.homedir(), ".cache", "agy-ipchecker");
-  return path2.join(base, "geoip-cache.json");
+function getDefaultPrefsFile() {
+  return path2.join(getDefaultDataDir(), "prefs.json");
+}
+function getDefaultServerCacheFile() {
+  return path2.join(getDefaultDataDir(), "geoip-cache.json");
+}
+function normalizePrefs(raw) {
+  return {
+    hideIp: Boolean(raw?.hideIp),
+    showTitlebarBadge: raw?.showTitlebarBadge !== false,
+    showComposerBadge: raw?.showComposerBadge !== false
+  };
 }
 function readPrefs(prefsFile) {
   try {
     const raw = fs2.readFileSync(prefsFile, "utf8");
     const parsed = JSON.parse(raw);
-    return {
-      hideIp: Boolean(parsed?.hideIp)
-    };
+    return normalizePrefs(parsed);
   } catch {
-    return { hideIp: false };
+    return { ...DEFAULT_PREFS };
   }
 }
-function writePrefs(prefsFile, prefs) {
+function writePrefs(prefsFile, patch = {}) {
+  const current = readPrefs(prefsFile);
+  const next = normalizePrefs({
+    ...current,
+    ...patch && typeof patch === "object" ? patch : {}
+  });
   try {
     fs2.mkdirSync(path2.dirname(prefsFile), { recursive: true });
-    fs2.writeFileSync(prefsFile, JSON.stringify({ hideIp: Boolean(prefs.hideIp) }, null, 2), "utf8");
+    const tmpFile = path2.join(path2.dirname(prefsFile), `.${path2.basename(prefsFile)}.${process.pid}.tmp`);
+    fs2.writeFileSync(tmpFile, `${JSON.stringify(next, null, 2)}
+`, "utf8");
+    fs2.renameSync(tmpFile, prefsFile);
   } catch {
   }
-}
-function resolvePanelHtmlPath(explicitPath) {
-  const candidates = [
-    explicitPath,
-    process.env.IP_CHECKER_APP_HTML,
-    path2.join(PLUGIN_ROOT, "dist", "panel.html"),
-    path2.join(PLUGIN_ROOT, "panel.html")
-  ].filter(Boolean);
-  for (const candidate of candidates) {
-    if (fs2.existsSync(candidate)) {
-      return candidate;
-    }
-  }
-  return candidates[0];
+  return next;
 }
 function formatPlainSummary(geo, prefs) {
   if (!geo) return "Unable to query IP geolocation from ip.sb.";
@@ -36805,7 +36810,14 @@ function formatPlainSummary(geo, prefs) {
   const details = [ipPart, isp, geo.timezone].filter(Boolean).join(" | ");
   return `${flag} ${location} (${details})`;
 }
-async function queryGeoIp({ refresh = false, cacheFile, apiUrl, timeoutMs, ttlSeconds, fetchImpl }) {
+async function queryGeoIpWithCache({
+  refresh = false,
+  cacheFile = getDefaultServerCacheFile(),
+  apiUrl = process.env.IP_CHECKER_API_URL || DEFAULT_API_URL,
+  timeoutMs = 3500,
+  ttlSeconds = DEFAULT_TTL_SECONDS,
+  fetchImpl = globalThis.fetch
+} = {}) {
   const now = Date.now();
   const cache = readCache(cacheFile);
   const ttlMs = ttlSeconds * 1e3;
@@ -36845,14 +36857,438 @@ async function queryGeoIp({ refresh = false, cacheFile, apiUrl, timeoutMs, ttlSe
     throw err;
   }
 }
+
+// src/native/cdp-host.mjs
+import { createHash } from "node:crypto";
+import fs3 from "node:fs";
+import os2 from "node:os";
+import path3 from "node:path";
+var HUB_TITLE_RE = /(?:(?:^| - |\(\d+\) )Antigravity(?:\s*(?:\([^)]+\)|\[[^\]]+\]))?|(?:\s|^)(?:\((?:SSH|WSL):\s*[^)]+\)|\[(?:SSH|WSL):\s*[^\]]+\]))$/;
+var HUB_PATH_RE = /^\/(?:c\/[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}|powertools|customizations|automations)(?:\/|$)/;
+var HOST_BINDING_NAME = "__agyIpCheckerHost";
+function resolveAntigravityUserDataDir({
+  platform = process.platform,
+  env = process.env,
+  home = os2.homedir()
+} = {}) {
+  if (env.ANTIGRAVITY_USER_DATA_DIR) return env.ANTIGRAVITY_USER_DATA_DIR;
+  if (platform === "win32") {
+    return path3.win32.join(env.APPDATA || path3.win32.join(home, "AppData", "Roaming"), "Antigravity");
+  }
+  if (platform === "darwin") {
+    return path3.posix.join(home, "Library", "Application Support", "Antigravity");
+  }
+  return path3.posix.join(env.XDG_CONFIG_HOME || path3.posix.join(home, ".config"), "Antigravity");
+}
+function resolveDevToolsPortFile(options = {}) {
+  const env = options.env || process.env;
+  if (options.portFile) return options.portFile;
+  if (env.ANTIGRAVITY_CDP_PORT_FILE) return env.ANTIGRAVITY_CDP_PORT_FILE;
+  if (env.AGY_BROWSER_ACTIVE_PORT_FILE) return env.AGY_BROWSER_ACTIVE_PORT_FILE;
+  const userDataDir = resolveAntigravityUserDataDir(options);
+  const pathImpl = (options.platform || process.platform) === "win32" ? path3.win32 : path3.posix;
+  return pathImpl.join(userDataDir, "DevToolsActivePort");
+}
+function isLoopbackHttpsPage(target) {
+  if (!target || target.type !== "page" || !target.url) return false;
+  try {
+    const url2 = new URL(target.url);
+    return url2.protocol === "https:" && ["127.0.0.1", "localhost", "[::1]"].includes(url2.hostname);
+  } catch {
+    return false;
+  }
+}
+function isHubTarget(target) {
+  if (!isLoopbackHttpsPage(target)) return false;
+  try {
+    const url2 = new URL(target.url);
+    return HUB_TITLE_RE.test(target.title || "") || HUB_PATH_RE.test(url2.pathname) || url2.pathname === "/";
+  } catch {
+    return false;
+  }
+}
+function resolveNativeUiBundlePath(pluginRoot, explicitPath) {
+  const candidates = [
+    explicitPath,
+    process.env.IP_CHECKER_NATIVE_UI_JS,
+    path3.join(pluginRoot, "dist", "native-ui.js"),
+    path3.join(pluginRoot, "src", "native", "native-ui.js")
+  ].filter(Boolean);
+  for (const candidate of candidates) {
+    if (fs3.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return candidates[0];
+}
+function loadNativeUiScript(pluginRoot, explicitPath) {
+  const filePath = resolveNativeUiBundlePath(pluginRoot, explicitPath);
+  const code = fs3.readFileSync(filePath, "utf8");
+  const bundleHash = createHash("sha256").update(code).digest("hex").slice(0, 16);
+  return { filePath, code, bundleHash };
+}
+function buildInjectedSource({ origin, bundleCode, bundleHash, initialState }) {
+  return `if (location.origin === ${JSON.stringify(origin)} && window === window.top) {
+  globalThis.__agyIpCheckerBundleHash = ${JSON.stringify(bundleHash)};
+  globalThis.__agyIpCheckerInitialState = ${JSON.stringify(initialState)};
+  ${bundleCode}
+}`;
+}
+function connectCdp(wsUrl, WebSocketImpl = globalThis.WebSocket) {
+  if (typeof WebSocketImpl !== "function") {
+    return Promise.reject(new Error("WebSocket is not available in this Node.js runtime"));
+  }
+  return new Promise((resolve, reject) => {
+    const socket = new WebSocketImpl(wsUrl);
+    const pending = /* @__PURE__ */ new Map();
+    const eventListeners = /* @__PURE__ */ new Set();
+    const closeListeners = /* @__PURE__ */ new Set();
+    let seq = 0;
+    let settled = false;
+    const connectTimer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      try {
+        socket.close();
+      } catch {
+      }
+      reject(new Error("CDP connection timeout"));
+    }, 4e3);
+    connectTimer.unref?.();
+    const cleanupPending = (reason) => {
+      for (const item of pending.values()) {
+        clearTimeout(item.timer);
+        item.reject(new Error(reason));
+      }
+      pending.clear();
+    };
+    const handleClose = () => {
+      clearTimeout(connectTimer);
+      cleanupPending("CDP connection closed");
+      for (const listener of closeListeners) {
+        try {
+          listener();
+        } catch {
+        }
+      }
+    };
+    const handleError = () => {
+      clearTimeout(connectTimer);
+      if (!settled) {
+        settled = true;
+        reject(new Error("CDP connection error"));
+      }
+    };
+    const handleMessage = (event) => {
+      let msg;
+      try {
+        msg = JSON.parse(String(event.data));
+      } catch {
+        return;
+      }
+      if (msg.id != null) {
+        const entry = pending.get(msg.id);
+        if (!entry) return;
+        clearTimeout(entry.timer);
+        pending.delete(msg.id);
+        if (msg.error) entry.reject(new Error(msg.error.message || "CDP error"));
+        else entry.resolve(msg.result);
+        return;
+      }
+      for (const listener of eventListeners) {
+        try {
+          listener(msg);
+        } catch {
+        }
+      }
+    };
+    const handleOpen = () => {
+      clearTimeout(connectTimer);
+      if (settled) return;
+      settled = true;
+      resolve({
+        socket,
+        onEvent(fn) {
+          eventListeners.add(fn);
+          return () => eventListeners.delete(fn);
+        },
+        onClose(fn) {
+          closeListeners.add(fn);
+          return () => closeListeners.delete(fn);
+        },
+        send(method, params = {}) {
+          if (socket.readyState !== WebSocketImpl.OPEN) {
+            return Promise.reject(new Error("CDP socket is not open"));
+          }
+          return new Promise((res, rej) => {
+            const id = ++seq;
+            const timer = setTimeout(() => {
+              pending.delete(id);
+              rej(new Error(`${method} timeout`));
+            }, 8e3);
+            timer.unref?.();
+            pending.set(id, { resolve: res, reject: rej, timer });
+            socket.send(JSON.stringify({ id, method, params }));
+          });
+        },
+        close() {
+          cleanupPending("CDP client stopped");
+          try {
+            socket.close();
+          } catch {
+          }
+        }
+      });
+    };
+    socket.addEventListener("open", handleOpen);
+    socket.addEventListener("message", handleMessage);
+    socket.addEventListener("error", handleError);
+    socket.addEventListener("close", handleClose);
+  });
+}
+function startNativeIpUiHost({
+  pluginRoot,
+  nativeUiPath,
+  portFile,
+  pollIntervalMs = 3e3,
+  fetchImpl = globalThis.fetch,
+  getState,
+  refreshState,
+  updatePrefs
+} = {}) {
+  const resolvedPortFile = resolveDevToolsPortFile({ portFile });
+  const clients = /* @__PURE__ */ new Map();
+  let stopped = false;
+  let polling = false;
+  let timer = null;
+  let initialFetchDone = false;
+  let lastError = null;
+  let activePort = null;
+  const broadcastState = async (stateOverride) => {
+    if (stopped || clients.size === 0) return;
+    const payload = stateOverride || await getState();
+    const expression = `globalThis.__agyIpCheckerPush?.(${JSON.stringify(payload)})`;
+    await Promise.allSettled(
+      [...clients.values()].map((client) => client.send("Runtime.evaluate", { expression }).catch(() => {
+      }))
+    );
+  };
+  const handleBindingCall = async (client, event) => {
+    if (event?.method !== "Runtime.bindingCalled") return;
+    if (event.params?.name !== HOST_BINDING_NAME) return;
+    let req;
+    try {
+      req = JSON.parse(String(event.params.payload || "{}"));
+    } catch {
+      return;
+    }
+    if (!req || req.id == null) return;
+    let reply;
+    try {
+      if (req.method === "state.get") {
+        const current = await getState();
+        if (!current.geo) {
+          reply = await refreshState({ refresh: false });
+        } else {
+          reply = current;
+        }
+      } else if (req.method === "geo.refresh") {
+        reply = await refreshState({ refresh: Boolean(req.params?.refresh ?? true) });
+        void broadcastState(reply);
+      } else if (req.method === "prefs.set") {
+        reply = await updatePrefs(req.params || {});
+        void broadcastState(reply);
+      } else {
+        reply = { error: `Unsupported method: ${req.method}` };
+      }
+    } catch (err) {
+      const current = await getState().catch(() => ({}));
+      reply = {
+        ...current,
+        error: err?.message || "\u64CD\u4F5C\u5931\u8D25"
+      };
+    }
+    try {
+      await client.send("Runtime.evaluate", {
+        expression: `globalThis.__agyIpCheckerReceive?.(${JSON.stringify(req.id)}, ${JSON.stringify(reply)})`,
+        contextId: event.params.executionContextId
+      });
+    } catch {
+    }
+  };
+  const attachTarget = async (target, bundle) => {
+    if (!target?.id || !target?.webSocketDebuggerUrl) return;
+    const origin = new URL(target.url).origin;
+    const client = await connectCdp(target.webSocketDebuggerUrl);
+    client.targetId = target.id;
+    client.origin = origin;
+    clients.set(target.id, client);
+    client.onClose(() => {
+      if (clients.get(target.id) === client) {
+        clients.delete(target.id);
+      }
+    });
+    client.onEvent((event) => {
+      void handleBindingCall(client, event);
+    });
+    try {
+      await client.send("Runtime.addBinding", { name: HOST_BINDING_NAME });
+      await client.send("Page.enable");
+      const initialState = await getState();
+      const source = buildInjectedSource({
+        origin,
+        bundleCode: bundle.code,
+        bundleHash: bundle.bundleHash,
+        initialState
+      });
+      await client.send("Page.addScriptToEvaluateOnNewDocument", { source });
+      await client.send("Runtime.evaluate", { expression: source });
+      if (!initialFetchDone && !initialState.geo) {
+        initialFetchDone = true;
+        const fresh = await refreshState({ refresh: false }).catch(() => null);
+        if (fresh) {
+          void broadcastState(fresh);
+        }
+      }
+    } catch (err) {
+      clients.delete(target.id);
+      client.close();
+      throw err;
+    }
+  };
+  const pollOnce = async () => {
+    if (stopped || polling) return;
+    polling = true;
+    try {
+      if (typeof globalThis.WebSocket !== "function" || typeof fetchImpl !== "function") {
+        return;
+      }
+      if (!fs3.existsSync(resolvedPortFile)) {
+        activePort = null;
+        return;
+      }
+      const raw = fs3.readFileSync(resolvedPortFile, "utf8");
+      const port = Number(raw.split(/\r?\n/)[0]?.trim());
+      if (!Number.isInteger(port) || port < 1 || port > 65535) {
+        activePort = null;
+        return;
+      }
+      activePort = port;
+      const res = await fetchImpl(`http://127.0.0.1:${port}/json/list`, {
+        signal: AbortSignal.timeout(2500)
+      });
+      if (!res.ok) {
+        throw new Error(`CDP /json/list HTTP ${res.status}`);
+      }
+      const targets = await res.json();
+      if (!Array.isArray(targets)) return;
+      const hubTargets = targets.filter(isHubTarget);
+      const hubIds = new Set(hubTargets.map((t) => t.id));
+      for (const [id, client] of clients) {
+        if (!hubIds.has(id)) {
+          clients.delete(id);
+          client.close();
+        }
+      }
+      if (hubTargets.length === 0) return;
+      const bundle = loadNativeUiScript(pluginRoot, nativeUiPath);
+      for (const target of hubTargets) {
+        const existing = clients.get(target.id);
+        if (existing) {
+          try {
+            const check2 = await existing.send("Runtime.evaluate", {
+              expression: "Boolean(globalThis.__agyIpChecker?.active) && globalThis.__agyIpChecker?.bundleHash",
+              returnByValue: true
+            });
+            if (check2?.result?.value === bundle.bundleHash) {
+              continue;
+            }
+            existing.close();
+            clients.delete(target.id);
+          } catch {
+            existing.close();
+            clients.delete(target.id);
+          }
+        }
+        await attachTarget(target, bundle).catch((err) => {
+          lastError = err?.message || String(err);
+        });
+      }
+      lastError = null;
+    } catch (err) {
+      lastError = err?.message || String(err);
+    } finally {
+      polling = false;
+    }
+  };
+  void pollOnce();
+  timer = setInterval(() => {
+    void pollOnce();
+  }, pollIntervalMs);
+  timer.unref?.();
+  return {
+    pushState: broadcastState,
+    pollOnce,
+    getStatus() {
+      return {
+        portFile: resolvedPortFile,
+        activePort,
+        attachedTargets: clients.size,
+        lastError
+      };
+    },
+    stop() {
+      stopped = true;
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+      for (const client of clients.values()) {
+        try {
+          void client.send("Runtime.evaluate", {
+            expression: "globalThis.__agyIpChecker?.dispose?.()"
+          }).catch(() => {
+          });
+        } catch {
+        }
+        client.close();
+      }
+      clients.clear();
+    }
+  };
+}
+
+// scripts/mcp-server.mjs
+var __filename = fileURLToPath(import.meta.url);
+var __dirname = path4.dirname(__filename);
+var PLUGIN_ROOT = path4.resolve(__dirname, "..");
+var APP_RESOURCE_URI = "ui://ip-checker/panel.html";
+var DEFAULT_API_URL2 = "https://api.ip.sb/geoip";
+var DEFAULT_TTL_SECONDS2 = 60;
+var DEFAULT_TIMEOUT_MS = 3500;
+function resolvePanelHtmlPath(explicitPath) {
+  const candidates = [
+    explicitPath,
+    process.env.IP_CHECKER_APP_HTML,
+    path4.join(PLUGIN_ROOT, "dist", "panel.html"),
+    path4.join(PLUGIN_ROOT, "panel.html")
+  ].filter(Boolean);
+  for (const candidate of candidates) {
+    if (fs4.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return candidates[0];
+}
 function createGeoIpMcpServer(deps = {}) {
-  const apiUrl = deps.apiUrl || process.env.IP_CHECKER_API_URL || DEFAULT_API_URL;
-  const cacheFile = deps.cacheFile || process.env.IP_CHECKER_CACHE_FILE || getDefaultCacheFile();
+  const apiUrl = deps.apiUrl || process.env.IP_CHECKER_API_URL || DEFAULT_API_URL2;
+  const cacheFile = deps.cacheFile || process.env.IP_CHECKER_CACHE_FILE || getDefaultServerCacheFile();
   const prefsFile = deps.prefsFile || getDefaultPrefsFile();
-  const ttlSeconds = deps.ttlSeconds || DEFAULT_TTL_SECONDS;
+  const ttlSeconds = deps.ttlSeconds || DEFAULT_TTL_SECONDS2;
   const timeoutMs = deps.timeoutMs || DEFAULT_TIMEOUT_MS;
   const fetchImpl = deps.fetchImpl || globalThis.fetch;
   const htmlPath = resolvePanelHtmlPath(deps.htmlPath);
+  const onStateChange = typeof deps.onStateChange === "function" ? deps.onStateChange : null;
   const server = new McpServer(
     {
       name: "ip-checker-geoip",
@@ -36879,7 +37315,7 @@ function createGeoIpMcpServer(deps = {}) {
       }
     },
     async () => {
-      const text = fs2.readFileSync(htmlPath, "utf8");
+      const text = fs4.readFileSync(htmlPath, "utf8");
       return {
         contents: [
           {
@@ -36899,13 +37335,30 @@ function createGeoIpMcpServer(deps = {}) {
   const handleQuery = async ({ refresh = false } = {}) => {
     const prefs = readPrefs(prefsFile);
     try {
-      const result = await queryGeoIp({
+      const result = await queryGeoIpWithCache({
         refresh: Boolean(refresh),
         cacheFile,
         apiUrl,
         timeoutMs,
         ttlSeconds,
         fetchImpl
+      });
+      const structured = {
+        geo: result.geo,
+        fetchedAt: result.fetchedAt,
+        cached: result.cached,
+        hideIp: prefs.hideIp,
+        showTitlebarBadge: prefs.showTitlebarBadge,
+        showComposerBadge: prefs.showComposerBadge,
+        error: result.error
+      };
+      onStateChange?.({
+        geo: result.geo,
+        fetchedAt: result.fetchedAt,
+        cached: result.cached,
+        loading: false,
+        error: result.error,
+        prefs
       });
       return {
         content: [
@@ -36914,13 +37367,7 @@ function createGeoIpMcpServer(deps = {}) {
             text: formatPlainSummary(result.geo, prefs)
           }
         ],
-        structuredContent: {
-          geo: result.geo,
-          fetchedAt: result.fetchedAt,
-          cached: result.cached,
-          hideIp: prefs.hideIp,
-          error: result.error
-        }
+        structuredContent: structured
       };
     } catch (err) {
       return {
@@ -36997,9 +37444,11 @@ function createGeoIpMcpServer(deps = {}) {
     "set_preferences",
     {
       title: "\u4FDD\u5B58\u663E\u793A\u504F\u597D",
-      description: "App-only tool to persist UI preferences (such as hiding the IP address).",
+      description: "App-only tool to persist UI preferences (such as hiding the IP address or toggling Desktop IDE badges).",
       inputSchema: external_exports.object({
-        hideIp: external_exports.boolean()
+        hideIp: external_exports.boolean().optional(),
+        showTitlebarBadge: external_exports.boolean().optional(),
+        showComposerBadge: external_exports.boolean().optional()
       }),
       _meta: {
         ui: {
@@ -37008,18 +37457,128 @@ function createGeoIpMcpServer(deps = {}) {
         }
       }
     },
-    async ({ hideIp }) => {
-      writePrefs(prefsFile, { hideIp });
+    async (patch) => {
+      writePrefs(prefsFile, patch);
       return handleQuery({ refresh: false });
     }
   );
   return server;
 }
-var isMain = process.argv[1] && path2.resolve(process.argv[1]) === path2.resolve(__filename);
+function createSharedNativeStateController() {
+  const apiUrl = process.env.IP_CHECKER_API_URL || DEFAULT_API_URL2;
+  const cacheFile = process.env.IP_CHECKER_CACHE_FILE || getDefaultServerCacheFile();
+  const prefsFile = getDefaultPrefsFile();
+  let lastSnapshot = null;
+  const buildSnapshotFromCache = () => {
+    const prefs = readPrefs(prefsFile);
+    if (lastSnapshot?.geo) {
+      return {
+        ...lastSnapshot,
+        prefs
+      };
+    }
+    try {
+      const raw = fs4.readFileSync(cacheFile, "utf8");
+      const parsed = JSON.parse(raw);
+      if (parsed?.data) {
+        return {
+          geo: parsed.data,
+          fetchedAt: parsed.fetchedAt || 0,
+          cached: true,
+          loading: false,
+          error: null,
+          prefs
+        };
+      }
+    } catch {
+    }
+    return {
+      geo: null,
+      fetchedAt: 0,
+      cached: false,
+      loading: false,
+      error: null,
+      prefs
+    };
+  };
+  return {
+    setSnapshot(snapshot) {
+      lastSnapshot = snapshot;
+    },
+    async getState() {
+      return buildSnapshotFromCache();
+    },
+    async refreshState({ refresh = false } = {}) {
+      const prefs = readPrefs(prefsFile);
+      try {
+        const res = await queryGeoIpWithCache({
+          refresh,
+          cacheFile,
+          apiUrl,
+          timeoutMs: DEFAULT_TIMEOUT_MS,
+          ttlSeconds: DEFAULT_TTL_SECONDS2
+        });
+        lastSnapshot = {
+          geo: res.geo,
+          fetchedAt: res.fetchedAt,
+          cached: res.cached,
+          loading: false,
+          error: res.error,
+          prefs
+        };
+        return lastSnapshot;
+      } catch (err) {
+        const current = buildSnapshotFromCache();
+        return {
+          ...current,
+          loading: false,
+          error: err?.message || "\u67E5\u8BE2\u5931\u8D25"
+        };
+      }
+    },
+    async updatePrefs(patch) {
+      const prefs = writePrefs(prefsFile, patch);
+      const current = buildSnapshotFromCache();
+      lastSnapshot = {
+        ...current,
+        prefs
+      };
+      return lastSnapshot;
+    }
+  };
+}
+var isMain = process.argv[1] && path4.resolve(process.argv[1]) === path4.resolve(__filename);
 if (isMain) {
-  const server = createGeoIpMcpServer();
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
+  const nativeOnly = process.argv.includes("--native-only");
+  const nativeEnabled = process.env.IP_CHECKER_NATIVE_UI !== "0";
+  const controller = createSharedNativeStateController();
+  const nativeHost = nativeEnabled ? startNativeIpUiHost({
+    pluginRoot: PLUGIN_ROOT,
+    getState: () => controller.getState(),
+    refreshState: (opts) => controller.refreshState(opts),
+    updatePrefs: (patch) => controller.updatePrefs(patch)
+  }) : null;
+  if (!nativeOnly) {
+    const server = createGeoIpMcpServer({
+      onStateChange(snapshot) {
+        controller.setSnapshot(snapshot);
+        void nativeHost?.pushState(snapshot);
+      }
+    });
+    const transport = new StdioServerTransport();
+    await server.connect(transport);
+  }
+  const shutdown = () => {
+    nativeHost?.stop();
+    if (nativeOnly) process.exit(0);
+  };
+  process.on("SIGINT", shutdown);
+  process.on("SIGTERM", shutdown);
+  if (!nativeOnly) {
+    process.stdin.on("close", () => {
+      nativeHost?.stop();
+    });
+  }
 }
 export {
   APP_RESOURCE_URI,

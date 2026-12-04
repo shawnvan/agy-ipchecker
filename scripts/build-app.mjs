@@ -66,7 +66,18 @@ export async function buildAll() {
     // Ignore chmod errors on Windows.
   }
 
-  return { htmlPath, serverPath, statuslinePath, htmlBytes: Buffer.byteLength(html, 'utf8') };
+  const nativeUiPath = path.join(distDir, 'native-ui.js');
+  await esbuild.build({
+    entryPoints: [path.join(ROOT, 'src', 'native', 'native-ui.js')],
+    bundle: true,
+    minify: true,
+    format: 'iife',
+    platform: 'browser',
+    target: ['es2022'],
+    outfile: nativeUiPath,
+  });
+
+  return { htmlPath, serverPath, statuslinePath, nativeUiPath, htmlBytes: Buffer.byteLength(html, 'utf8') };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(__filename);
