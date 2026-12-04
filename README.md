@@ -26,11 +26,13 @@ An Antigravity plugin that displays your current public IP geolocation using the
 npm install
 npm run build
 npm run build:ext
+npm run pack:ext
 npm test
 
 # Install both the Desktop 2.0 plugin (~/.gemini/config/plugins/ip-checker) and CLI statusLine
 node scripts/install.mjs --plugin
 
 # Load the Chrome / Microsoft Edge extension:
-# Open chrome://extensions or edge://extensions -> enable Developer Mode -> Load unpacked -> select dist/extension
+# 1) Unpacked: open chrome://extensions or edge://extensions -> enable Developer Mode -> Load unpacked -> select dist/extension (or unzip release/agy-ipchecker-extension-v*.zip)
+# 2) CRX3: drag release/agy-ipchecker-extension-v*.crx into edge://extensions with Developer Mode enabled
 ```
