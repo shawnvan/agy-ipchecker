@@ -15,14 +15,22 @@ An Antigravity plugin that displays your current public IP geolocation using the
 - **Antigravity CLI (`agy` `statusLine`)**:
   - Renders below the CLI prompt box via `~/.gemini/antigravity-cli/settings.json` (`stack_with_default: true`).
   - Uses a non-blocking Stale-While-Revalidate cache (`~/.cache/agy-ipchecker/geoip-cache.json`) and always exits `0` on offline/timeout errors.
+- **Chrome & Microsoft Edge Extension (Manifest V3)**:
+  - **Toolbar Badge & Popup**: Displays current 2-letter country code in the toolbar badge, full location/IP tooltip, and interactive popup card (`popup.html`).
+  - **Browser Side Panel (`chrome.sidePanel`)**: Supports docking the GeoIP panel in Chrome 114+ / Edge 114+ side panel (`sidepanel.html`).
+  - **Auto-Refresh & Privacy**: Configurable `chrome.alarms` refresh interval, IP masking (`hideIp`), and copy IP / summary actions.
 
 ## Build, Test & Install
 
 ```bash
 npm install
 npm run build
+npm run build:ext
 npm test
 
 # Install both the Desktop 2.0 plugin (~/.gemini/config/plugins/ip-checker) and CLI statusLine
 node scripts/install.mjs --plugin
+
+# Load the Chrome / Microsoft Edge extension:
+# Open chrome://extensions or edge://extensions -> enable Developer Mode -> Load unpacked -> select dist/extension
 ```

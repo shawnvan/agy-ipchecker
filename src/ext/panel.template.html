@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP 所在地 · ip.sb</title>
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f6f8fa;
+      --bg-tertiary: #eaeef2;
+      --text-primary: #1f2328;
+      --text-secondary: #57606a;
+      --text-tertiary: #6e7781;
+      --border-primary: #d0d7de;
+      --border-secondary: #d8dee4;
+      --accent: #0969da;
+      --bg-success: rgba(34, 197, 94, 0.14);
+      --text-success: #1a7f37;
+      --bg-warn: rgba(234, 179, 8, 0.16);
+      --text-warn: #9a6700;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-primary: #0d1117;
+        --bg-secondary: #161b22;
+        --bg-tertiary: #21262d;
+        --text-primary: #e6edf3;
+        --text-secondary: #8b949e;
+        --text-tertiary: #8b949e;
+        --border-primary: #30363d;
+        --border-secondary: #21262d;
+        --accent: #58a6ff;
+        --bg-success: rgba(34, 197, 94, 0.16);
+        --text-success: #3fb950;
+        --bg-warn: rgba(234, 179, 8, 0.18);
+        --text-warn: #d29922;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    body[data-surface="popup"] {
+      width: 396px;
+      min-height: 240px;
+    }
+
+    body[data-surface="sidepanel"] {
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    #root {
+      padding: 12px;
+    }
+
+    .card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-primary);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .flag {
+      font-size: 26px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .location {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .subtitle {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .ip-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-tertiary);
+      padding: 2px 7px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+
+    .tag, .badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+    }
+
+    .tag-live {
+      background: var(--bg-success);
+      color: var(--text-success);
+    }
+
+    .badge-warn, .notice-warn {
+      background: var(--bg-warn);
+      color: var(--text-warn);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .cell {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-secondary);
+      border-radius: 8px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+
+    .label {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      margin-bottom: 2px;
+    }
+
+    .value {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .switches-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-secondary);
+      font-size: 12px;
+    }
+
+    .switch-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--text-primary);
+    }
+
+    .switch-item input {
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .select-control {
+      border: 1px solid var(--border-primary);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-secondary);
+    }
+
+    .meta {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .footer-actions, .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-primary);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-tertiary);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .btn-primary {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .loading, .error-box {
+      padding: 16px 8px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body data-surface="__SURFACE__">
+  <div id="root"></div>
+  <script src="panel.js"></script>
+</body>
+</html>

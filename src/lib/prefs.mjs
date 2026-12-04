@@ -3,19 +3,22 @@ import os from 'node:os';
 import path from 'node:path';
 
 import {
-  buildLocationParts,
-  countryCodeToFlag,
   DEFAULT_API_URL,
   DEFAULT_TTL_SECONDS,
   fetchGeoIp,
   readCache,
   writeCacheAtomic,
 } from './geoip.mjs';
+import {
+  DEFAULT_PREFS,
+  formatPlainSummary,
+  normalizePrefs,
+} from './prefs-core.mjs';
 
-export const DEFAULT_PREFS = {
-  hideIp: false,
-  showTitlebarBadge: true,
-  showComposerBadge: true,
+export {
+  DEFAULT_PREFS,
+  formatPlainSummary,
+  normalizePrefs,
 };
 
 export function getDefaultDataDir() {
@@ -28,14 +31,6 @@ export function getDefaultPrefsFile() {
 
 export function getDefaultServerCacheFile() {
   return path.join(getDefaultDataDir(), 'geoip-cache.json');
-}
-
-export function normalizePrefs(raw) {
-  return {
-    hideIp: Boolean(raw?.hideIp),
-    showTitlebarBadge: raw?.showTitlebarBadge !== false,
-    showComposerBadge: raw?.showComposerBadge !== false,
-  };
 }
 
 export function readPrefs(prefsFile) {
@@ -63,16 +58,6 @@ export function writePrefs(prefsFile, patch = {}) {
     // Ignore preference persistence errors.
   }
   return next;
-}
-
-export function formatPlainSummary(geo, prefs) {
-  if (!geo) return 'Unable to query IP geolocation from ip.sb.';
-  const flag = countryCodeToFlag(geo.country_code);
-  const location = buildLocationParts(geo).join(', ') || geo.country_code || 'Unknown';
-  const isp = geo.isp || geo.organization || '';
-  const ipPart = prefs.hideIp ? '[IP hidden]' : (geo.ip || 'unknown IP');
-  const details = [ipPart, isp, geo.timezone].filter(Boolean).join(' | ');
-  return `${flag} ${location} (${details})`;
 }
 
 export async function queryGeoIpWithCache({

@@ -9,21 +9,13 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+
+// src/lib/geoip-core.mjs
 var DEFAULT_API_URL = "https://api.ip.sb/geoip";
 var DEFAULT_TTL_SECONDS = 60;
 var DEFAULT_TIMEOUT_MS = 2500;
 var ERROR_BACKOFF_MS = 15e3;
 var REFRESH_LOCK_MS = 1e4;
-var ANSI = {
-  reset: "\x1B[0m",
-  dim: "\x1B[2m",
-  cyan: "\x1B[36m",
-  green: "\x1B[32m",
-  yellow: "\x1B[33m"
-};
-function getDefaultCacheFile() {
-  return path.join(os.homedir(), ".cache", "agy-ipchecker", "geoip-cache.json");
-}
 function countryCodeToFlag(countryCode) {
   if (typeof countryCode !== "string") return "\u{1F310}";
   const code = countryCode.trim().toUpperCase();
@@ -32,6 +24,7 @@ function countryCodeToFlag(countryCode) {
   return String.fromCodePoint(code.charCodeAt(0) + offset, code.charCodeAt(1) + offset);
 }
 function buildLocationParts(geo, { includeCity = true, includeRegion = true } = {}) {
+  if (!geo || typeof geo !== "object") return [];
   const rawParts = [];
   if (includeCity && geo.city) rawParts.push(String(geo.city).trim());
   if (includeRegion && geo.region) rawParts.push(String(geo.region).trim());
@@ -46,6 +39,56 @@ function buildLocationParts(geo, { includeCity = true, includeRegion = true } = 
     }
   }
   return deduped;
+}
+async function fetchGeoIp(apiUrl, timeoutMs, fetchImpl = globalThis.fetch, options = {}) {
+  if (typeof fetchImpl !== "function") {
+    throw new Error("fetch is not available in this runtime");
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error(`\u8BF7\u6C42\u8D85\u65F6 (${timeoutMs}ms)`)), timeoutMs);
+  timer.unref?.();
+  const headers = {
+    Accept: "application/json"
+  };
+  if (options.userAgent) {
+    headers["User-Agent"] = options.userAgent;
+  }
+  try {
+    const response = await fetchImpl(apiUrl, {
+      method: "GET",
+      headers,
+      cache: "no-store",
+      signal: controller.signal
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const data = await response.json();
+    if (!data || typeof data !== "object" || !data.ip && !data.country && !data.country_code) {
+      throw new Error("Unexpected GeoIP response payload");
+    }
+    return data;
+  } catch (err) {
+    if (controller.signal.aborted) {
+      const reason = controller.signal.reason;
+      throw reason instanceof Error ? reason : new Error(`\u8BF7\u6C42\u8D85\u65F6 (${timeoutMs}ms)`);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// src/lib/geoip.mjs
+var ANSI = {
+  reset: "\x1B[0m",
+  dim: "\x1B[2m",
+  cyan: "\x1B[36m",
+  green: "\x1B[32m",
+  yellow: "\x1B[33m"
+};
+function getDefaultCacheFile() {
+  return path.join(os.homedir(), ".cache", "agy-ipchecker", "geoip-cache.json");
 }
 function readCache(cacheFile) {
   try {
@@ -66,33 +109,10 @@ function writeCacheAtomic(cacheFile, payload) {
   } catch {
   }
 }
-async function fetchGeoIp(apiUrl, timeoutMs, fetchImpl = globalThis.fetch) {
-  if (typeof fetchImpl !== "function") {
-    throw new Error("fetch is not available in this Node.js runtime");
-  }
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  timer.unref?.();
-  try {
-    const response = await fetchImpl(apiUrl, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "User-Agent": "agy-ipchecker/1.0"
-      },
-      signal: controller.signal
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const data = await response.json();
-    if (!data || typeof data !== "object" || !data.ip && !data.country && !data.country_code) {
-      throw new Error("Unexpected GeoIP response payload");
-    }
-    return data;
-  } finally {
-    clearTimeout(timer);
-  }
+async function fetchGeoIp2(apiUrl, timeoutMs, fetchImpl = globalThis.fetch) {
+  return fetchGeoIp(apiUrl, timeoutMs, fetchImpl, {
+    userAgent: "agy-ipchecker/1.0"
+  });
 }
 function spawnBackgroundRefresh(scriptPath, options) {
   const args = [
@@ -128,7 +148,7 @@ async function resolveGeoIp(options, deps = {}) {
   const isFresh = hasData && typeof cache.fetchedAt === "number" && now - cache.fetchedAt < ttlMs;
   if (options.refreshWorker) {
     try {
-      const data = await fetchGeoIp(options.apiUrl, options.timeoutMs, fetchImpl);
+      const data = await fetchGeoIp2(options.apiUrl, options.timeoutMs, fetchImpl);
       writeCacheAtomic(options.cacheFile, {
         fetchedAt: now,
         errorAt: 0,
@@ -160,7 +180,7 @@ async function resolveGeoIp(options, deps = {}) {
     return { status: "backoff", data: null };
   }
   try {
-    const data = await fetchGeoIp(options.apiUrl, options.timeoutMs, fetchImpl);
+    const data = await fetchGeoIp2(options.apiUrl, options.timeoutMs, fetchImpl);
     writeCacheAtomic(options.cacheFile, {
       fetchedAt: now,
       errorAt: 0,
@@ -384,7 +404,7 @@ if (isMain) {
 export {
   buildLocationParts,
   countryCodeToFlag,
-  fetchGeoIp,
+  fetchGeoIp2 as fetchGeoIp,
   formatStatusLine,
   getDefaultCacheFile,
   main,

@@ -6,6 +6,7 @@
   "description": "Antigravity plugin for current IP geolocation via ip.sb (Desktop 2.0 MCP App side panel + CLI statusLine)",
   "scripts": {
     "build": "node scripts/build-app.mjs",
+    "build:ext": "node scripts/build-ext.mjs",
     "test": "node --test tests/*.test.mjs",
     "native:host": "node scripts/mcp-server.mjs --native-only",
     "install:cli": "node scripts/install.mjs",

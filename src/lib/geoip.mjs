@@ -3,11 +3,24 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-export const DEFAULT_API_URL = 'https://api.ip.sb/geoip';
-export const DEFAULT_TTL_SECONDS = 60;
-export const DEFAULT_TIMEOUT_MS = 2500;
-const ERROR_BACKOFF_MS = 15_000;
-const REFRESH_LOCK_MS = 10_000;
+import {
+  buildLocationParts,
+  countryCodeToFlag,
+  DEFAULT_API_URL,
+  DEFAULT_TIMEOUT_MS,
+  DEFAULT_TTL_SECONDS,
+  ERROR_BACKOFF_MS,
+  fetchGeoIp as fetchGeoIpCore,
+  REFRESH_LOCK_MS,
+} from './geoip-core.mjs';
+
+export {
+  buildLocationParts,
+  countryCodeToFlag,
+  DEFAULT_API_URL,
+  DEFAULT_TIMEOUT_MS,
+  DEFAULT_TTL_SECONDS,
+};
 
 export const ANSI = {
   reset: '\x1b[0m',
@@ -19,32 +32,6 @@ export const ANSI = {
 
 export function getDefaultCacheFile() {
   return path.join(os.homedir(), '.cache', 'agy-ipchecker', 'geoip-cache.json');
-}
-
-export function countryCodeToFlag(countryCode) {
-  if (typeof countryCode !== 'string') return '🌐';
-  const code = countryCode.trim().toUpperCase();
-  if (!/^[A-Z]{2}$/.test(code)) return '🌐';
-  const offset = 0x1f1e6 - 65;
-  return String.fromCodePoint(code.charCodeAt(0) + offset, code.charCodeAt(1) + offset);
-}
-
-export function buildLocationParts(geo, { includeCity = true, includeRegion = true } = {}) {
-  const rawParts = [];
-  if (includeCity && geo.city) rawParts.push(String(geo.city).trim());
-  if (includeRegion && geo.region) rawParts.push(String(geo.region).trim());
-  if (geo.country) rawParts.push(String(geo.country).trim());
-  else if (geo.country_code) rawParts.push(String(geo.country_code).trim().toUpperCase());
-
-  const deduped = [];
-  for (const part of rawParts) {
-    if (!part) continue;
-    const prev = deduped[deduped.length - 1];
-    if (!prev || prev.toLowerCase() !== part.toLowerCase()) {
-      deduped.push(part);
-    }
-  }
-  return deduped;
 }
 
 export function readCache(cacheFile) {
@@ -70,34 +57,9 @@ export function writeCacheAtomic(cacheFile, payload) {
 }
 
 export async function fetchGeoIp(apiUrl, timeoutMs, fetchImpl = globalThis.fetch) {
-  if (typeof fetchImpl !== 'function') {
-    throw new Error('fetch is not available in this Node.js runtime');
-  }
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  timer.unref?.();
-
-  try {
-    const response = await fetchImpl(apiUrl, {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-        'User-Agent': 'agy-ipchecker/1.0',
-      },
-      signal: controller.signal,
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const data = await response.json();
-    if (!data || typeof data !== 'object' || (!data.ip && !data.country && !data.country_code)) {
-      throw new Error('Unexpected GeoIP response payload');
-    }
-    return data;
-  } finally {
-    clearTimeout(timer);
-  }
+  return fetchGeoIpCore(apiUrl, timeoutMs, fetchImpl, {
+    userAgent: 'agy-ipchecker/1.0',
+  });
 }
 
 function spawnBackgroundRefresh(scriptPath, options) {

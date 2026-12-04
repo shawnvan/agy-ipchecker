@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "IP Checker (ip.sb)",
+  "version": "1.1.0",
+  "description": "Display your current public IP geolocation in Chrome and Edge toolbar badge, popup, and side panel via ip.sb.",
+  "minimum_chrome_version": "114",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "IP Checker · 点击查看当前公网 IP",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://api.ip.sb/*"
+  ]
+}
